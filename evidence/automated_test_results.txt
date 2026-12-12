@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/ryan/sql-injection-project/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ryan/sql-injection-project
+collecting ... collected 19 items
+
+tests/test_security.py::TestSecurity::test_database_integrity PASSED     [  5%]
+tests/test_security.py::TestSecurity::test_normal_functionality_preserved 
+tests/test_security.py::TestSecurity::test_normal_functionality_preserved PASSED [ 10%]
+tests/test_security.py::TestSecurity::test_secure_apostrophe_in_name PASSED [ 15%]
+tests/test_security.py::TestSecurity::test_secure_empty_search PASSED    [ 21%]
+tests/test_security.py::TestSecurity::test_secure_invalid_password PASSED [ 26%]
+tests/test_security.py::TestSecurity::test_secure_normal_search PASSED   [ 31%]
+tests/test_security.py::TestSecurity::test_secure_single_quote PASSED    [ 36%]
+tests/test_security.py::TestSecurity::test_secure_sql_keywords 
+tests/test_security.py::TestSecurity::test_secure_sql_keywords PASSED    [ 42%]
+tests/test_security.py::TestSecurity::test_secure_unknown_employee PASSED [ 47%]
+tests/test_security.py::TestSecurity::test_secure_unknown_user PASSED    [ 52%]
+tests/test_security.py::TestSecurity::test_secure_valid_login PASSED     [ 57%]
+tests/test_security.py::TestSecurity::test_vulnerable_apostrophe_in_name PASSED [ 63%]
+tests/test_security.py::TestSecurity::test_vulnerable_empty_search PASSED [ 68%]
+tests/test_security.py::TestSecurity::test_vulnerable_invalid_password PASSED [ 73%]
+tests/test_security.py::TestSecurity::test_vulnerable_normal_search PASSED [ 78%]
+tests/test_security.py::TestSecurity::test_vulnerable_single_quote PASSED [ 84%]
+tests/test_security.py::TestSecurity::test_vulnerable_unknown_employee PASSED [ 89%]
+tests/test_security.py::TestSecurity::test_vulnerable_unknown_user PASSED [ 94%]
+tests/test_security.py::TestSecurity::test_vulnerable_valid_login PASSED [100%]
+
+==================== 19 passed, 17 subtests passed in 1.11s ====================
