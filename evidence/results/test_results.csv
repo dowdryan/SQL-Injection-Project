@@ -1,8 +1,1 @@
-Test ID,Mode,Test Name,Input,Expected Result,Actual Result,Status,Evidence
-V-01,Vulnerable,Legitimate Login,john_test,Successful login,Successful login,Pass,
-V-02,Vulnerable,Valid Employee Search,John,1 employees returned,1 employees returned,Pass,
-V-03,Vulnerable,Nonexistent Employee,Unknown,0 employees returned,0 employees returned,Pass,
-V-01,Vulnerable,Legitimate Login,john_test,Successful login,Successful login,Pass,
-V-02,Vulnerable,Valid Employee Search,John,1 employees returned,1 employees returned,Pass,
-V-03,Vulnerable,Nonexistent Employee,Unknown,0 employees returned,0 employees returned,Pass,
-V-04,Vulnerable,Special Character,O'Connor,SQLite OperationalError,SQLite OperationalError,Pass,
+
