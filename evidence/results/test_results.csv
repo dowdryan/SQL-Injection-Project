@@ -1,0 +1,12 @@
+Test ID,Mode,Test Name,Input,Expected Result,Actual Result,Status,Evidence
+V-01,Vulnerable,Valid Login,john_test,Successful authentication,,Pending,01_login.png
+V-02,Vulnerable,Normal Search,John,One matching record,,Pending,02_normal_search.png
+V-03,Vulnerable,Unknown Employee,Unknown,Zero records,,Pending,03_unknown_employee.png
+V-04,Vulnerable,Special Character,O'Connor,SQL exception,,Pending,04_sql_error.png
+V-05,Vulnerable,Query Manipulation,Lab test input,Assess altered query behavior,,Pending,05_injection_result.png
+S-01,Secure,Valid Login,john_test,Successful authentication,,Pending,01_login.png
+S-02,Secure,Normal Search,John,One matching record,,Pending,02_normal_search.png
+S-03,Secure,Unknown Employee,Unknown,Zero records,,Pending,03_unknown_employee.png
+S-04,Secure,Special Character,O'Connor,Zero records without SQL error,,Pending,04_special_character.png
+S-05,Secure,Query Manipulation,Same lab test input,Input treated as data,,Pending,05_injection_prevented.png
+A-01,Both,Automated Testing,Unittest suite,19 passing test methods,,Pending,security_test_results.txt

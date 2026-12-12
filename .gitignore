@@ -1,23 +1,47 @@
-# Python cache
-__pycache__/
-*.pyc
-
-# Virtual environments
+# Python virtual environments
 venv/
 .venv/
 env/
 
-# Local databases
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# SQLite database files
 *.db
+*.sqlite
 *.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
-# Environment variables
+# Environment variables and sensitive configuration
 .env
+.env.*
+!.env.example
 
-# IDE settings
+# Flask instance directory
+instance/
+
+# Log files
+*.log
+
+# IDE and editor files
 .vscode/
 .idea/
+*.swp
 
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak

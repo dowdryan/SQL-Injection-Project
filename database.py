@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 from contextlib import closing
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import generate_password_hash
 
 # Database File Location
 DB_PATH = Path(__file__).resolve().parent / "employees.db"
@@ -49,7 +49,6 @@ def init_db():
 
         # Populate he users table if it is empty
         cursor.execute("SELECT COUNT(*) FROM users")
-
         if cursor.fetchone()[0] == 0:
             for username, password, role in users:
                 cursor.execute("""

@@ -1,0 +1,665 @@
+/* ========================================
+   Global Variables
+======================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --navy: #17243a;
+    --navy-light: #26364d;
+
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+
+    --danger: #b91c1c;
+    --danger-background: #fef2f2;
+    --danger-border: #fecaca;
+
+    --success: #166534;
+    --success-background: #f0fdf4;
+    --success-border: #bbf7d0;
+
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ========================================
+   Global Styling
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+p {
+    margin-bottom: 8px;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   Header
+======================================== */
+
+.site-header {
+    background-color: var(--navy);
+    color: white;
+    padding: 24px 32px;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.branding h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.branding p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ========================================
+   Security Mode Indicators
+======================================== */
+
+.mode-indicator {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.mode-indicator.vulnerable {
+    background-color: var(--danger-background);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+}
+
+.mode-indicator.secure {
+    background-color: var(--success-background);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+}
+
+
+/* ========================================
+   Navigation Bar
+======================================== */
+
+.navbar {
+    background-color: var(--navy-light);
+    padding: 12px 32px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.navbar a {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #93c5fd;
+}
+
+.nav-user {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.nav-user form {
+    margin: 0;
+}
+
+.logout-button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #94a3b8;
+    padding: 6px 14px;
+    border-radius: 5px;
+}
+
+.logout-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ========================================
+   Security Notice
+======================================== */
+
+.security-notice {
+    padding: 14px 32px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.security-notice.vulnerable {
+    background-color: var(--danger-background);
+    color: var(--danger);
+    border-bottom-color: var(--danger-border);
+}
+
+.security-notice.secure {
+    background-color: var(--success-background);
+    color: var(--success);
+    border-bottom-color: var(--success-border);
+}
+
+
+/* ========================================
+   Main Content
+======================================== */
+
+.main-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+
+/* ========================================
+   Login Page
+======================================== */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    padding: 32px;
+}
+
+.login-card h2 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.login-description {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ========================================
+   Form Elements
+======================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 12px;
+
+    background-color: white;
+    color: var(--text-primary);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+
+/* ========================================
+   Buttons
+======================================== */
+
+.login-button,
+.search-button {
+    background-color: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: background-color 0.15s ease;
+}
+
+.login-button {
+    width: 100%;
+}
+
+.login-button:hover,
+.search-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.clear-button {
+    display: inline-block;
+    padding: 10px 20px;
+
+    background-color: white;
+    color: var(--text-primary);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.clear-button:hover {
+    background-color: var(--background);
+}
+
+
+/* ========================================
+   Authentication Error Messages
+======================================== */
+
+.error-message {
+    background-color: var(--danger-background);
+    color: var(--danger);
+
+    border: 1px solid var(--danger-border);
+    border-radius: 6px;
+
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Login Educational Notice
+======================================== */
+
+.login-notice {
+    margin-top: 24px;
+    padding: 16px;
+
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.login-notice h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.login-notice p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-notice p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Employee Directory
+======================================== */
+
+.employees-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-heading h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   Employee Search and Results Cards
+======================================== */
+
+.search-card,
+.results-card,
+.testing-notice {
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    padding: 24px;
+}
+
+.search-card h3,
+.results-card h3,
+.testing-notice h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.results-summary {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    padding: 14px;
+    margin-bottom: 20px;
+
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.results-summary p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Employee Results Table
+======================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.employee-table th {
+    background-color: var(--navy-light);
+    color: white;
+
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.employee-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.employee-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.employee-table tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+.employee-table th:last-child,
+.employee-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   Empty Search Results
+======================================== */
+
+.empty-results {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+
+    padding: 32px 16px;
+    text-align: center;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.empty-results p:first-child {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.empty-results p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Security Testing Notice
+======================================== */
+
+.testing-notice {
+    border-left: 4px solid var(--primary);
+}
+
+.testing-notice p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.testing-notice p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Footer
+======================================== */
+
+.site-footer {
+    background-color: var(--navy);
+    color: #cbd5e1;
+
+    text-align: center;
+    padding: 20px 32px;
+    font-size: 13px;
+}
+
+.site-footer p:first-child {
+    color: white;
+    font-weight: bold;
+}
+
+.site-footer p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 20px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .branding h1 {
+        font-size: 22px;
+    }
+
+    .navbar {
+        padding: 12px 20px;
+        gap: 16px;
+    }
+
+    .nav-user {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .security-notice {
+        padding: 12px 20px;
+    }
+
+    .main-container {
+        padding: 20px;
+    }
+
+    .login-card,
+    .search-card,
+    .results-card,
+    .testing-notice {
+        padding: 20px;
+    }
+
+    .page-heading h2 {
+        font-size: 24px;
+    }
+
+    .employee-table th,
+    .employee-table td {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-container {
+        padding: 16px;
+    }
+
+    .login-container {
+        padding: 8px 0;
+    }
+
+    .login-card {
+        padding: 20px;
+    }
+
+    .search-actions {
+        flex-direction: column;
+    }
+
+    .search-button,
+    .clear-button {
+        width: 100%;
+    }
+
+    .site-footer {
+        padding: 16px;
+    }
+}

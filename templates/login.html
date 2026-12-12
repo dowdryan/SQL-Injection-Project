@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Employee Login{% endblock %}
+{% block content %}
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Employee Login</h2>
+        <p class="login-description">
+            Sign in to access the employee directory.
+        </p>
+
+        <!-- Display authentication errors -->
+        {% if error %}
+            <div class="error-message" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <!-- Login form -->
+        <form action="{{ url_for('login') }}"
+              method="POST"
+              class="login-form">
+
+            <!-- Username field -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       required
+                       autofocus>
+            </div>
+
+            <!-- Password field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="login-button">
+                Sign In
+            </button>
+        </form>
+
+        <!-- Educational testing disclaimer -->
+        <div class="login-notice">
+            <h3>Educational Testing Environment</h3>
+            <p>
+                This application is part of an ethical hacking
+                project demonstrating SQL injection and its
+                prevention.
+            </p>
+            <p>
+                Use only the fictional accounts provided
+                for this project.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

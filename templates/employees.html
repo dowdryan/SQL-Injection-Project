@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Employee Directory{% endblock %}
+{% block content %}
+
+<div class="employees-container">
+
+    <!-- Page introduction -->
+    <div class="page-heading">
+        <h2>Employee Directory</h2>
+        <p>Welcome, {{ username }}.</p>
+        <p>
+            Search the employee database by entering
+            an employee's first name.
+        </p>
+    </div>
+
+    <!-- Employee search form -->
+    <div class="search-card">
+        <h3>Search Employees</h3>
+        <form action="{{ url_for('employees') }}"
+              method="GET"
+              class="search-form">
+            <div class="form-group">
+                <label for="search">Employee First Name</label>
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="{{ search }}"
+                       placeholder="Enter an employee's first name"
+                       autocomplete="off"
+                       required>
+
+            </div>
+
+            <div class="search-actions">
+                <button type="submit"
+                        class="search-button">
+                    Search
+                </button>
+                <a href="{{ url_for('employees') }}"
+                   class="clear-button">
+                    Clear
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Employee search results -->
+    <div class="results-card">
+        <h3>Search Results</h3>
+        {% if search %}
+            <div class="results-summary">
+                <p>
+                    Search query: <strong>{{ search }}</strong>
+                </p>
+                <p>
+                    Records returned:
+                    <strong>{{ employees | length }}</strong>
+                </p>
+            </div>
+            {% if employees %}
+                <div class="table-container">
+                    <table class="employee-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Employee ID</th>
+                                <th scope="col">First Name</th>
+                                <th scope="col">Last Name</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for employee in employees %}
+                                <tr>
+                                    <td>{{ employee["id"] }}</td>
+                                    <td>
+                                        {{ employee["first_name"] }}
+                                    </td>
+                                    <td>
+                                        {{ employee["last_name"] }}
+                                    </td>
+                                    <td>
+                                        {{ employee["department"] }}
+                                    </td>
+                                    <td>
+                                        ${{ "{:,}".format(employee["salary"]) }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-results">
+                    <p>No matching employees were found.</p>
+                    <p>Try searching for another first name.</p>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-results">
+                <p>No search has been performed.</p>
+                <p>
+                    Enter an employee's first name
+                    to retrieve matching records.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Educational testing information -->
+    <div class="testing-notice">
+        <h3>Security Testing Environment</h3>
+        <p>
+            Current application mode:
+            <strong>{{ mode | capitalize }}</strong>
+        </p>
+        {% if mode == "vulnerable" %}
+            <p>
+                Employee searches use intentionally insecure
+                SQL query construction. This implementation
+                is provided exclusively for authorized
+                educational testing.
+            </p>
+        {% elif mode == "secure" %}
+            <p>
+                Employee searches use parameterized SQL
+                queries to prevent user input from altering
+                the structure of database statements.
+            </p>
+        {% endif %}
+        <p>
+            All employee records displayed on this page
+            contain fictional information.
+        </p>
+    </div>
+</div>
+{% endblock %}

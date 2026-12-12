@@ -57,21 +57,21 @@ def login():
     )
 
 # Employee Search Route
-app.route("/employees", methods=["GET"])
+@app.route("/employees", methods=["GET"])
 def employees():
     if "user_id" not in session:
         return redirect(url_for("login"))
     search = request.args.get("search", "")
-    results =[]
+    results = []
     if search:
         results = queries.search_employees(search)
-        return render_template(
-            "employees.html",
-            results=results,
-            search=search,
-            username=session["username"],
-            mode=MODE
-        )
+    return render_template(
+        "employees.html",
+        employees=results,
+        search=search,
+        username=session["username"],
+        mode=MODE
+    )
 
 # Logout Route
 @app.route("/logout", methods=["POST"])
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     print(f"Application Mode: {MODE}")
     app.run(
         host="127.0.0.1",
-        port=5000,
+        port=5001,
         debug=False
     )
 

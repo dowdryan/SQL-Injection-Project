@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Employee Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="branding">
+                <h1>Employee Management Portal</h1>
+                <p>SQL Injection Security Demonstration</p>
+            </div>
+            <div class="mode-indicator {{ mode }}">
+                {% if mode == "vulnerable" %}
+                    Vulnerable Mode
+                {% elif mode == "secure" %}
+                    Secure Mode
+                {% else %}
+                    Unknown Mode
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        {% if session.get("user_id") %}
+            <a href="{{ url_for('employees') }}">
+                Employee Directory
+            </a>
+            <div class="nav-user">
+                <span>
+                    Logged in as: {{ session.get("username") }}
+                </span>
+                <form action="{{ url_for('logout') }}"
+                      method="POST">
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+    </nav>
+    <section class="security-notice {{ mode }}">
+        {% if mode == "vulnerable" %}
+            <strong>Warning:</strong>
+            This application contains an intentional SQL
+            injection vulnerability for educational testing.
+        {% elif mode == "secure" %}
+            <strong>Protected:</strong>
+            This application uses parameterized SQL queries
+            to prevent SQL injection.
+        {% endif %}
+    </section>
+    <main class="main-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>Ethical Hacking Project | SQL Injection</p>
+        <p>
+            For authorized, local educational testing only.
+            All user accounts and employee records are fictional.
+        </p>
+    </footer>
+</body>
+</html>
