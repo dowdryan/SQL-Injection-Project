@@ -1,5 +1,8 @@
+import sqlite3
 import os
 import secrets
+import vulnerable
+import secure
 
 from flask import (
     Flask,
@@ -12,8 +15,7 @@ from flask import (
 )
 
 from database import init_db
-import vulnerable
-import secure
+from test_logger import log_login, log_search
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = secrets.token_hex(32)
@@ -44,6 +46,10 @@ def login():
         username = request.form.get("username", "")
         password = request.form.get("password", "")
         user = queries.authenticate(username, password)
+
+        # Automatic Test Logging
+        if not app.testing:
+            log_login(MODE, username, bool(user))
         if user:
             session.clear()
             session["user_id"] = user["id"]
@@ -61,10 +67,43 @@ def login():
 def employees():
     if "user_id" not in session:
         return redirect(url_for("login"))
+
     search = request.args.get("search", "")
     results = []
+
+    print(f"[DEBUG] Search input: {search!r}")
+    print(f"[DEBUG] Application mode: {MODE}")
+    print(f"[DEBUG] Testing mode: {app.testing}")
+
     if search:
-        results = queries.search_employees(search)
+        try:
+            results = queries.search_employees(search)
+
+            print(f"[DEBUG] Results returned: {len(results)}")
+
+            if not app.testing:
+                print("[DEBUG] Calling log_search()")
+
+                log_search(
+                    MODE,
+                    search,
+                    count=len(results)
+                )
+
+                print("[DEBUG] log_search() completed")
+
+        except sqlite3.Error as error:
+            print(f"[DEBUG] SQL Error: {error}")
+
+            if not app.testing:
+                log_search(
+                    MODE,
+                    search,
+                    error=type(error).__name__
+                )
+
+            raise
+
     return render_template(
         "employees.html",
         employees=results,

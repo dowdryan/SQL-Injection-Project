@@ -39,3 +39,5 @@ def search_employees(search):
         print(query)
         cursor.execute(query)
         return cursor.fetchall()
+    
+# End of File
