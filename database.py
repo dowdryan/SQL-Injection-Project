@@ -98,3 +98,5 @@ def init_db():
 # Allow the database to be initialized independently
 if __name__ == "__main__":
     init_db()
+
+# End of File
