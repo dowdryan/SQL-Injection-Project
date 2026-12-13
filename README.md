@@ -1,3 +1,5 @@
+# SQL Injection Project
+
 ## Overview
 
 This project is an educational web application designed to demonstrate SQL injection vulnerabilities, their potential impact, and the effectiveness of secure coding practices.
