@@ -1,4 +1,3 @@
-# SQL Injection Project
 > [!WARNING]
 > This application contains intentionally vulnerable SQL
 > implementations and was developed strictly for educational
@@ -11,6 +10,8 @@
 > Although secure mode demonstrates protection against SQL
 > injection through parameterized queries, the application
 > has not been designed or evaluated for production use.
+# SQL Injection Project
+
 ## Overview
 
 This project is an educational web application designed to demonstrate SQL injection vulnerabilities, their potential impact, and the effectiveness of secure coding practices.
