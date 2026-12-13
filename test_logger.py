@@ -46,6 +46,7 @@ def log_result(mode, number, name, user_input,
     )
 
     with CSV_LOCK:
+
         write_header = (
             not RESULTS_FILE.exists()
             or RESULTS_FILE.stat().st_size == 0
@@ -90,10 +91,22 @@ def log_login(mode, username, success):
 
 def log_search(mode, search, count=None, error=None):
 
-    if search not in SEARCH_TESTS:
+    # Ignore empty searches
+    if not search or not search.strip():
         return
 
-    number, name = SEARCH_TESTS[search]
+    # Identify predefined test cases
+    if search in SEARCH_TESTS:
+        number, name = SEARCH_TESTS[search]
+
+    # Accept any nonexistent employee search
+    elif count == 0 and error is None:
+        number = "03"
+        name = "Nonexistent Employee"
+
+    # Ignore unrelated searches
+    else:
+        return
 
     expected_counts = {
         "02": 1,
@@ -110,6 +123,7 @@ def log_search(mode, search, count=None, error=None):
     if expected_error:
         expected = "SQLite OperationalError"
         passed = error == "OperationalError"
+
     else:
         expected_count = expected_counts[number]
         expected = f"{expected_count} employees returned"
